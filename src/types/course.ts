@@ -10,7 +10,19 @@ export interface Classroom {
 
 export type CourseStatus = 'available' | 'booked' | 'full' | 'completed' | 'released';
 
-export type WaitlistStatus = 'waiting' | 'notified' | 'confirmed' | 'cancelled';
+export type WaitlistStatus = 'waiting' | 'notified' | 'confirmed' | 'cancelled' | 'expired';
+
+export type SlotFlowEventType = 'booked' | 'timeout_released' | 'cancel_released' | 'waitlist_notified' | 'waitlist_confirmed' | 'waitlist_expired';
+
+export interface SlotFlowEvent {
+  id: string;
+  courseId: string;
+  type: SlotFlowEventType;
+  userId: string;
+  userName: string;
+  detail: string;
+  createdAt: string;
+}
 
 export interface Booking {
   id: string;
@@ -31,6 +43,7 @@ export interface WaitlistItem {
   joinedAt: string;
   status: WaitlistStatus;
   notifiedAt: string | null;
+  confirmDeadline: string | null;
 }
 
 export interface Course {
@@ -55,4 +68,6 @@ export interface Course {
   bookings: Booking[];
   waitlist: WaitlistItem[];
   releaseTimeoutMinutes: number;
+  confirmTimeoutMinutes: number;
+  slotFlowLog: SlotFlowEvent[];
 }

@@ -5,6 +5,17 @@ import './app.scss';
 
 let autoCheckTimer: ReturnType<typeof setInterval> | null = null;
 
+const runAutoChecks = () => {
+  const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
+  if (released > 0) {
+    console.log('[App] Auto-check released', released, 'bookings');
+  }
+  const expired = useCourseStore.getState().checkWaitlistConfirmExpiration();
+  if (expired > 0) {
+    console.log('[App] Auto-check expired', expired, 'waitlist confirmations');
+  }
+};
+
 function App(props) {
   const hasRunRef = useRef(false);
 
@@ -12,19 +23,9 @@ function App(props) {
     if (hasRunRef.current) return;
     hasRunRef.current = true;
 
-    setTimeout(() => {
-      const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
-      if (released > 0) {
-        console.log('[App] Initial check released', released, 'bookings');
-      }
-    }, 1000);
+    setTimeout(() => runAutoChecks(), 1000);
 
-    autoCheckTimer = setInterval(() => {
-      const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
-      if (released > 0) {
-        console.log('[App] Periodic check released', released, 'bookings');
-      }
-    }, 15000);
+    autoCheckTimer = setInterval(runAutoChecks, 15000);
 
     return () => {
       if (autoCheckTimer) {
@@ -36,16 +37,9 @@ function App(props) {
 
   useDidShow(() => {
     if (!autoCheckTimer) {
-      autoCheckTimer = setInterval(() => {
-        const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
-        if (released > 0) {
-          console.log('[App] Periodic check released', released, 'bookings');
-        }
-      }, 15000);
+      autoCheckTimer = setInterval(runAutoChecks, 15000);
     }
-    setTimeout(() => {
-      useCourseStore.getState().checkAndReleaseTimeoutBookings();
-    }, 300);
+    setTimeout(() => runAutoChecks(), 300);
   });
 
   useDidHide(() => {

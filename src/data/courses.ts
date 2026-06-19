@@ -26,9 +26,14 @@ export const mockCourses: Course[] = [
       { id: 'b002', userId: 'u002', userName: '李雨晴', courseId: 'c001', bookedAt: '2026-06-20 09:35:00', checkInAt: null, status: 'booked' }
     ],
     waitlist: [
-      { id: 'w001', userId: 'u003', userName: '王子豪', courseId: 'c001', position: 1, joinedAt: '2026-06-20 10:00:00', status: 'waiting', notifiedAt: null }
+      { id: 'w001', userId: 'u003', userName: '王子豪', courseId: 'c001', position: 1, joinedAt: '2026-06-20 10:00:00', status: 'waiting', notifiedAt: null, confirmDeadline: null }
     ],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: [
+      { id: 'sf001', courseId: 'c001', type: 'booked', userId: 'u001', userName: '张晓明', detail: '预约成功', createdAt: '2026-06-20 09:30:00' },
+      { id: 'sf002', courseId: 'c001', type: 'booked', userId: 'u002', userName: '李雨晴', detail: '预约成功', createdAt: '2026-06-20 09:35:00' }
+    ]
   },
   {
     id: 'c002',
@@ -53,10 +58,12 @@ export const mockCourses: Course[] = [
       { id: 'b003', userId: 'u002', userName: '李雨晴', courseId: 'c002', bookedAt: '2026-06-19 16:45:00', checkInAt: null, status: 'booked' }
     ],
     waitlist: [
-      { id: 'w002', userId: 'u001', userName: '张晓明', courseId: 'c002', position: 1, joinedAt: '2026-06-19 17:00:00', status: 'waiting', notifiedAt: null },
-      { id: 'w003', userId: 'u003', userName: '王子豪', courseId: 'c002', position: 2, joinedAt: '2026-06-19 17:10:00', status: 'waiting', notifiedAt: null }
+      { id: 'w002', userId: 'u001', userName: '张晓明', courseId: 'c002', position: 1, joinedAt: '2026-06-19 17:00:00', status: 'waiting', notifiedAt: null, confirmDeadline: null },
+      { id: 'w003', userId: 'u003', userName: '王子豪', courseId: 'c002', position: 2, joinedAt: '2026-06-19 17:10:00', status: 'waiting', notifiedAt: null, confirmDeadline: null }
     ],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c003',
@@ -79,9 +86,11 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/3/750/400',
     bookings: [],
     waitlist: [
-      { id: 'w004', userId: 'u002', userName: '李雨晴', courseId: 'c003', position: 1, joinedAt: '2026-06-19 12:00:00', status: 'waiting', notifiedAt: null }
+      { id: 'w004', userId: 'u002', userName: '李雨晴', courseId: 'c003', position: 1, joinedAt: '2026-06-19 12:00:00', status: 'waiting', notifiedAt: null, confirmDeadline: null }
     ],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c004',
@@ -106,7 +115,9 @@ export const mockCourses: Course[] = [
       { id: 'b004', userId: 'u003', userName: '王子豪', courseId: 'c004', bookedAt: '2026-06-18 20:10:00', checkInAt: null, status: 'booked' }
     ],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c005',
@@ -129,7 +140,9 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/8/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c006',
@@ -152,7 +165,9 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/9/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c007',
@@ -175,7 +190,9 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/119/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c008',
@@ -198,7 +215,9 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/160/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c009',
@@ -221,7 +240,9 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/201/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   },
   {
     id: 'c010',
@@ -244,6 +265,8 @@ export const mockCourses: Course[] = [
     image: 'https://picsum.photos/id/292/750/400',
     bookings: [],
     waitlist: [],
-    releaseTimeoutMinutes: 15
+    releaseTimeoutMinutes: 15,
+    confirmTimeoutMinutes: 30,
+    slotFlowLog: []
   }
 ];

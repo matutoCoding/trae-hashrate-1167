@@ -39,6 +39,46 @@
   }
 }
 
+.filterBar {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filterChip {
+  padding: $spacing-xs $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-full;
+  border: 2rpx solid $color-divider;
+  box-shadow: $shadow-card;
+}
+
+.filterChipActive {
+  border-color: $color-primary;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.filterChipText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.filterChipActive .filterChipText {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.filterReset {
+  padding: $spacing-xs $spacing-sm;
+}
+
+.filterResetText {
+  font-size: $font-size-sm;
+  color: $color-error;
+}
+
 .summary {
   background: $color-bg-card;
   border-radius: $radius-lg;
@@ -110,6 +150,13 @@
   display: block;
   font-size: $font-size-xs;
   color: $color-text-tertiary;
+}
+
+.txSource {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-primary;
+  margin-top: 4rpx;
 }
 
 .txRight {

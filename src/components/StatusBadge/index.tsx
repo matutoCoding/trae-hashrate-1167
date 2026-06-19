@@ -4,7 +4,7 @@ import classnames from 'classnames';
 import styles from './index.module.scss';
 
 interface StatusBadgeProps {
-  status: 'available' | 'booked' | 'full' | 'completed' | 'released' | 'waiting' | 'notified' | 'confirmed' | 'pending' | 'reviewing' | 'reviewed';
+  status: 'available' | 'booked' | 'full' | 'completed' | 'released' | 'waiting' | 'notified' | 'confirmed' | 'expired' | 'pending' | 'reviewing' | 'reviewed';
   text?: string;
   size?: 'sm' | 'md';
 }
@@ -20,6 +20,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, text, size = 'md' }) 
       waiting: '候补中',
       notified: '补位通知',
       confirmed: '已确认',
+      expired: '已过期',
       pending: '待点评',
       reviewing: '点评中',
       reviewed: '已点评'

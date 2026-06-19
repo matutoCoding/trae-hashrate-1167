@@ -1,5 +1,7 @@
 export type QuotaTransactionType = 'consume' | 'refund' | 'recharge' | 'adjust';
 
+export type QuotaOperationSource = 'booking' | 'waitlist_confirm' | 'cancel_refund' | 'timeout_release_refund';
+
 export interface QuotaTransaction {
   id: string;
   userId: string;
@@ -12,6 +14,7 @@ export interface QuotaTransaction {
   relatedCourseId: string | null;
   relatedCourseTitle: string | null;
   createdAt: string;
+  operationSource: QuotaOperationSource | null;
 }
 
 export interface ClassQuotaPool {

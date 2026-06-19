@@ -24,7 +24,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：高级演讲技巧提升',
     relatedCourseId: 'c001',
     relatedCourseTitle: '高级演讲技巧提升',
-    createdAt: '2026-06-20 09:30:00'
+    createdAt: '2026-06-20 09:30:00',
+    operationSource: 'booking'
   },
   {
     id: 'qt002',
@@ -37,7 +38,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：辩论逻辑与反驳训练',
     relatedCourseId: 'c002',
     relatedCourseTitle: '辩论逻辑与反驳训练',
-    createdAt: '2026-06-19 16:45:00'
+    createdAt: '2026-06-19 16:45:00',
+    operationSource: 'booking'
   },
   {
     id: 'qt003',
@@ -50,7 +52,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '超时自动释放退款：即兴演讲实战',
     relatedCourseId: 'c003',
     relatedCourseTitle: '即兴演讲实战',
-    createdAt: '2026-06-19 14:20:00'
+    createdAt: '2026-06-19 14:20:00',
+    operationSource: 'timeout_release_refund'
   },
   {
     id: 'qt004',
@@ -63,7 +66,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：发声基础训练',
     relatedCourseId: 'c004',
     relatedCourseTitle: '发声基础训练',
-    createdAt: '2026-06-18 20:10:00'
+    createdAt: '2026-06-18 20:10:00',
+    operationSource: 'booking'
   },
   {
     id: 'qt005',
@@ -76,7 +80,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '班级充值：月度课时包',
     relatedCourseId: null,
     relatedCourseTitle: null,
-    createdAt: '2026-06-15 10:00:00'
+    createdAt: '2026-06-15 10:00:00',
+    operationSource: null
   },
   {
     id: 'qt006',
@@ -89,7 +94,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：肢体语言表达',
     relatedCourseId: 'c005',
     relatedCourseTitle: '肢体语言表达',
-    createdAt: '2026-06-14 11:25:00'
+    createdAt: '2026-06-14 11:25:00',
+    operationSource: 'booking'
   },
   {
     id: 'qt007',
@@ -102,7 +108,8 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：演讲稿撰写',
     relatedCourseId: 'c006',
     relatedCourseTitle: '演讲稿撰写',
-    createdAt: '2026-06-13 15:30:00'
+    createdAt: '2026-06-13 15:30:00',
+    operationSource: 'booking'
   },
   {
     id: 'qt008',
@@ -115,6 +122,7 @@ export const mockQuotaTransactions: QuotaTransaction[] = [
     description: '预约课程：呼吸与发声',
     relatedCourseId: 'c007',
     relatedCourseTitle: '呼吸与发声',
-    createdAt: '2026-06-12 09:15:00'
+    createdAt: '2026-06-12 09:15:00',
+    operationSource: 'booking'
   }
 ];

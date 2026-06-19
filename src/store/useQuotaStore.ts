@@ -1,13 +1,13 @@
 import { create } from 'zustand';
-import { ClassQuotaPool, QuotaTransaction } from '@/types/quota';
+import { ClassQuotaPool, QuotaTransaction, QuotaOperationSource } from '@/types/quota';
 import { mockQuotaPool, mockQuotaTransactions } from '@/data/quota';
 
 interface QuotaState {
   pool: ClassQuotaPool;
   transactions: QuotaTransaction[];
   setPool: (pool: ClassQuotaPool) => void;
-  deductQuotaDirect: (amount: number, description: string, courseId?: string, courseTitle?: string, userId?: string, userName?: string) => boolean;
-  refundQuota: (amount: number, description: string, courseId?: string, courseTitle?: string, userId?: string, userName?: string) => void;
+  deductQuotaDirect: (amount: number, description: string, courseId?: string | null, courseTitle?: string | null, userId?: string, userName?: string, operationSource?: QuotaOperationSource | null) => boolean;
+  refundQuota: (amount: number, description: string, courseId?: string | null, courseTitle?: string | null, userId?: string, userName?: string, operationSource?: QuotaOperationSource | null) => void;
 }
 
 export const useQuotaStore = create<QuotaState>((set, get) => ({
@@ -16,7 +16,7 @@ export const useQuotaStore = create<QuotaState>((set, get) => ({
 
   setPool: (pool) => set({ pool }),
 
-  deductQuotaDirect: (amount, description, courseId = null, courseTitle = null, userId = 'u001', userName = '张晓明') => {
+  deductQuotaDirect: (amount, description, courseId = null, courseTitle = null, userId = 'u001', userName = '张晓明', operationSource = 'booking') => {
     const state = get();
     const available = state.pool.remainingQuota;
     if (available < amount) {
@@ -41,7 +41,8 @@ export const useQuotaStore = create<QuotaState>((set, get) => ({
       description,
       relatedCourseId: courseId,
       relatedCourseTitle: courseTitle,
-      createdAt: new Date().toLocaleString()
+      createdAt: new Date().toLocaleString(),
+      operationSource
     };
 
     set({
@@ -58,7 +59,7 @@ export const useQuotaStore = create<QuotaState>((set, get) => ({
     return true;
   },
 
-  refundQuota: (amount, description, courseId = null, courseTitle = null, userId = 'u001', userName = '张晓明') => {
+  refundQuota: (amount, description, courseId = null, courseTitle = null, userId = 'u001', userName = '张晓明', operationSource = 'cancel_refund') => {
     const state = get();
     const newUsed = Math.max(0, state.pool.usedQuota - amount);
     const newRemaining = state.pool.remainingQuota + amount;
@@ -77,7 +78,8 @@ export const useQuotaStore = create<QuotaState>((set, get) => ({
       description,
       relatedCourseId: courseId,
       relatedCourseTitle: courseTitle,
-      createdAt: new Date().toLocaleString()
+      createdAt: new Date().toLocaleString(),
+      operationSource
     };
 
     set({

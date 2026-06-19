@@ -6,8 +6,27 @@ import { useQuotaStore } from '@/store/useQuotaStore';
 import { useUserStore } from '@/store/useUserStore';
 import StatusBadge from '@/components/StatusBadge';
 import { formatDate } from '@/utils/format';
+import { SlotFlowEventType } from '@/types/course';
 import classnames from 'classnames';
 import styles from './index.module.scss';
+
+const flowEventIconMap: Record<SlotFlowEventType, string> = {
+  booked: '📋',
+  timeout_released: '⏰',
+  cancel_released: '❌',
+  waitlist_notified: '🔔',
+  waitlist_confirmed: '✅',
+  waitlist_expired: '⌛'
+};
+
+const flowEventLabelMap: Record<SlotFlowEventType, string> = {
+  booked: '预约',
+  timeout_released: '超时释放',
+  cancel_released: '取消释放',
+  waitlist_notified: '补位通知',
+  waitlist_confirmed: '确认补位',
+  waitlist_expired: '确认过期'
+};
 
 const CourseDetailPage: React.FC = () => {
   const router = useRouter();
@@ -168,13 +187,42 @@ const CourseDetailPage: React.FC = () => {
               <Text className={styles.sectionTitle}>候补队列</Text>
               <Text className={styles.waitlistCount}>共 {course.waitlistCount} 人候补</Text>
             </View>
-            {course.waitlist.filter(w => w.status !== 'confirmed').map((item) => (
+            {course.waitlist.filter(w => w.status !== 'confirmed' && w.status !== 'expired').map((item) => (
               <View key={item.id} className={styles.waitlistItem}>
                 <View className={styles.waitlistPosition}>
                   <Text className={styles.waitlistPositionText}>{item.position}</Text>
                 </View>
-                <Text className={styles.waitlistName}>{item.userName}</Text>
+                <View className={styles.waitlistInfo}>
+                  <Text className={styles.waitlistName}>{item.userName}</Text>
+                  {item.status === 'notified' && item.confirmDeadline && (
+                    <Text className={styles.waitlistDeadline}>
+                      {new Date(item.confirmDeadline) > new Date()
+                        ? `剩余${Math.max(0, Math.ceil((new Date(item.confirmDeadline).getTime() - Date.now()) / 60000))}分钟`
+                        : '已过期'}
+                    </Text>
+                  )}
+                </View>
                 <StatusBadge status={item.status} size='sm' />
+              </View>
+            ))}
+          </View>
+        )}
+
+        {course.slotFlowLog.length > 0 && (
+          <View className={styles.flowLogSection}>
+            <Text className={styles.sectionTitle}>名额流转记录</Text>
+            {course.slotFlowLog.slice().reverse().map((event) => (
+              <View key={event.id} className={styles.flowLogItem}>
+                <View className={styles.flowLogIcon}>
+                  <Text>{flowEventIconMap[event.type]}</Text>
+                </View>
+                <View className={styles.flowLogContent}>
+                  <View className={styles.flowLogHeader}>
+                    <Text className={styles.flowLogLabel}>{flowEventLabelMap[event.type]}</Text>
+                    <Text className={styles.flowLogTime}>{event.createdAt}</Text>
+                  </View>
+                  <Text className={styles.flowLogDetail}>{event.detail}</Text>
+                </View>
               </View>
             ))}
           </View>

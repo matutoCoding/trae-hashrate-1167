@@ -80,6 +80,13 @@
   }
 }
 
+.expired {
+  background: rgba(148, 163, 184, 0.15);
+  .badgeText {
+    color: $color-text-tertiary;
+  }
+}
+
 .pending {
   background: $color-waitlist-bg;
   .badgeText {

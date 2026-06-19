@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Button } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { WaitlistItem as WaitlistItemType } from '@/types/course';
@@ -25,8 +25,26 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
   onConfirmed
 }) => {
   const [confirming, setConfirming] = useState(false);
+  const [remainingMinutes, setRemainingMinutes] = useState<number | null>(null);
   const user = useUserStore((s) => s.user);
   const confirmWaitlist = useCourseStore((s) => s.confirmWaitlist);
+
+  useEffect(() => {
+    if (item.status === 'notified' && item.confirmDeadline) {
+      const calcRemaining = () => {
+        const diff = new Date(item.confirmDeadline!).getTime() - Date.now();
+        return Math.max(0, Math.ceil(diff / 60000));
+      };
+      setRemainingMinutes(calcRemaining());
+      const timer = setInterval(() => {
+        const mins = calcRemaining();
+        setRemainingMinutes(mins);
+        if (mins <= 0) clearInterval(timer);
+      }, 10000);
+      return () => clearInterval(timer);
+    }
+    setRemainingMinutes(null);
+  }, [item.status, item.confirmDeadline]);
 
   const handleCancel = () => {
     if (onCancel) {
@@ -44,6 +62,10 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
 
   const handleConfirm = async () => {
     if (confirming) return;
+    if (remainingMinutes !== null && remainingMinutes <= 0) {
+      Taro.showToast({ title: '确认已超时', icon: 'none' });
+      return;
+    }
     setConfirming(true);
 
     try {
@@ -110,7 +132,18 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
         <Text className={styles.joinedAt}>候补时间：{item.joinedAt}</Text>
         {item.status === 'notified' && (
           <View className={styles.notifyBanner}>
-            <Text className={styles.notifyText}>🎉 您已获得补位机会，请尽快确认！</Text>
+            <Text className={styles.notifyText}>
+              🎉 您已获得补位机会，请尽快确认！
+              {remainingMinutes !== null && remainingMinutes > 0 && (
+                ` 剩余${remainingMinutes}分钟`
+              )}
+              {remainingMinutes !== null && remainingMinutes <= 0 && ' 已超时'}
+            </Text>
+          </View>
+        )}
+        {item.status === 'expired' && (
+          <View className={styles.expiredBanner}>
+            <Text className={styles.expiredText}>⌛ 补位确认已超时，名额已让给下一位</Text>
           </View>
         )}
       </View>
@@ -120,7 +153,7 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
             <Text className={styles.cancelBtnText}>取消</Text>
           </Button>
         )}
-        {item.status === 'notified' && (
+        {item.status === 'notified' && remainingMinutes !== null && remainingMinutes > 0 && (
           <Button className={styles.confirmBtn} onClick={handleConfirm} loading={confirming}>
             <Text className={styles.confirmBtnText}>{confirming ? '处理中' : '确认'}</Text>
           </Button>

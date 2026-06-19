@@ -255,10 +255,80 @@
   color: $color-text-white;
 }
 
-.waitlistName {
+.waitlistInfo {
   flex: 1;
+}
+
+.waitlistName {
   font-size: $font-size-md;
   color: $color-text-primary;
+}
+
+.waitlistDeadline {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-warning;
+  margin-top: 4rpx;
+}
+
+.flowLogSection {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+}
+
+.flowLogItem {
+  display: flex;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.flowLogIcon {
+  width: 48rpx;
+  height: 48rpx;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+  font-size: 24rpx;
+}
+
+.flowLogContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.flowLogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.flowLogLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.flowLogTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.flowLogDetail {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
 }
 
 .bottomBar {
