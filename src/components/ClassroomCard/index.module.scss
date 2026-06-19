@@ -1,0 +1,77 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.image {
+  width: 100%;
+  height: 260rpx;
+  display: block;
+}
+
+.content {
+  padding: $spacing-lg;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.capacity {
+  background: $color-quota-bg;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+}
+
+.capacityText {
+  font-size: 20rpx;
+  color: $color-quota-text;
+  font-weight: $font-weight-medium;
+}
+
+.location {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+}
+
+.equipmentWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.equipmentTag {
+  background: $color-bg-hover;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-xs;
+}
+
+.equipmentText {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.description {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: $line-height-normal;
+  @include text-ellipsis-multi(2);
+}

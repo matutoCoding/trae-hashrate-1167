@@ -1,0 +1,72 @@
+import { VideoReview } from '@/types/video';
+
+export const mockVideos: VideoReview[] = [
+  {
+    id: 'v001',
+    userId: 'u001',
+    userName: '张晓明',
+    courseId: 'c005',
+    courseTitle: '肢体语言表达',
+    videoUrl: '#',
+    thumbnail: 'https://picsum.photos/id/64/750/500',
+    duration: 320,
+    status: 'reviewed',
+    reviewScore: 92,
+    reviewComment: '整体表现非常出色！手势运用自然，眼神交流到位，站姿挺拔有自信。建议在讲述重点时可以适当放慢语速，给观众更多吸收时间。继续保持！',
+    reviewedBy: '陈思怡',
+    reviewedAt: '2026-06-20 16:30:00',
+    uploadedAt: '2026-06-20 11:00:00',
+    title: '我的梦想 - 课堂演讲练习'
+  },
+  {
+    id: 'v002',
+    userId: 'u001',
+    userName: '张晓明',
+    courseId: 'c006',
+    courseTitle: '演讲稿撰写',
+    videoUrl: '#',
+    thumbnail: 'https://picsum.photos/id/177/750/500',
+    duration: 450,
+    status: 'reviewing',
+    reviewScore: null,
+    reviewComment: null,
+    reviewedBy: null,
+    reviewedAt: null,
+    uploadedAt: '2026-06-20 18:00:00',
+    title: '科技改变生活 - 课后作业'
+  },
+  {
+    id: 'v003',
+    userId: 'u001',
+    userName: '张晓明',
+    courseId: 'c003',
+    courseTitle: '即兴演讲实战',
+    videoUrl: '#',
+    thumbnail: 'https://picsum.photos/id/338/750/500',
+    duration: 180,
+    status: 'pending',
+    reviewScore: null,
+    reviewComment: null,
+    reviewedBy: null,
+    reviewedAt: null,
+    uploadedAt: '2026-06-20 19:30:00',
+    title: '即兴题目：环保 - 课堂实战'
+  },
+  {
+    id: 'v004',
+    userId: 'u002',
+    userName: '李雨晴',
+    courseId: 'c002',
+    courseTitle: '辩论逻辑与反驳训练',
+    videoUrl: '#',
+    thumbnail: 'https://picsum.photos/id/91/750/500',
+    duration: 600,
+    status: 'reviewed',
+    reviewScore: 88,
+    reviewComment: '逻辑清晰，论点有力，反驳时机把握得很好。可以在气势上再加强一些，语言表达更有张力。',
+    reviewedBy: '陈思怡',
+    reviewedAt: '2026-06-19 20:00:00',
+    uploadedAt: '2026-06-19 17:00:00',
+    title: '辩论赛：人工智能利弊'
+  }
+];

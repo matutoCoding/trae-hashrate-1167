@@ -1,0 +1,95 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+}
+
+.badgeText {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.sm {
+  padding: 4rpx 12rpx;
+  .badgeText {
+    font-size: 20rpx;
+  }
+}
+
+.md {
+  padding: 6rpx 16rpx;
+}
+
+.available {
+  background: rgba(16, 185, 129, 0.1);
+  .badgeText {
+    color: $color-success;
+  }
+}
+
+.booked {
+  background: $color-booked-bg;
+  .badgeText {
+    color: $color-booked-text;
+  }
+}
+
+.full {
+  background: rgba(239, 68, 68, 0.1);
+  .badgeText {
+    color: $color-error;
+  }
+}
+
+.completed {
+  background: rgba(148, 163, 184, 0.15);
+  .badgeText {
+    color: $color-text-tertiary;
+  }
+}
+
+.released {
+  background: $color-released-bg;
+  .badgeText {
+    color: $color-released-text;
+  }
+}
+
+.waiting {
+  background: $color-waitlist-bg;
+  .badgeText {
+    color: $color-waitlist-text;
+  }
+}
+
+.notified {
+  background: rgba(245, 158, 11, 0.15);
+  .badgeText {
+    color: $color-warning;
+  }
+}
+
+.pending {
+  background: $color-waitlist-bg;
+  .badgeText {
+    color: $color-waitlist-text;
+  }
+}
+
+.reviewing {
+  background: $color-quota-bg;
+  .badgeText {
+    color: $color-quota-text;
+  }
+}
+
+.reviewed {
+  background: $color-released-bg;
+  .badgeText {
+    color: $color-released-text;
+  }
+}

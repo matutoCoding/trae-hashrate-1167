@@ -1,0 +1,196 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding;
+  padding-bottom: 120rpx;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: $radius-round;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: $spacing-md;
+}
+
+.userInfo {
+  flex: 1;
+}
+
+.userName {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.userClass {
+  display: block;
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.quickQuota {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  backdrop-filter: blur(10rpx);
+}
+
+.quotaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.quotaLabel {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.quotaValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.quotaUnit {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: $spacing-xs;
+  font-weight: $font-weight-normal;
+}
+
+.quotaBar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.quotaFill {
+  height: 100%;
+  background: $color-text-white;
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.contentSection {
+  margin-top: -80rpx;
+  padding: 0 $page-padding;
+  padding-bottom: 120rpx;
+}
+
+.functionGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+}
+
+.functionItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.functionIcon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-sm;
+  font-size: 40rpx;
+}
+
+.iconBlue {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.iconOrange {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.iconGreen {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.iconPurple {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.functionText {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.section {
+  margin-bottom: $spacing-lg;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.sectionMore {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.reminderCard {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.reminderTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #92400e;
+  margin-bottom: $spacing-xs;
+}
+
+.reminderContent {
+  font-size: $font-size-sm;
+  color: #b45309;
+  line-height: $line-height-normal;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 96rpx 0;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}

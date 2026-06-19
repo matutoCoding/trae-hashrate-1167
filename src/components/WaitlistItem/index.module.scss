@@ -1,0 +1,117 @@
+@use '@/styles/variables.scss' as *;
+
+.item {
+  display: flex;
+  align-items: center;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.leftSection {
+  margin-right: $spacing-lg;
+}
+
+.positionBadge {
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, $color-warning 0%, #fbbf24 100%);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.positionText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.middleSection {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.courseTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+  flex: 1;
+  margin-right: $spacing-sm;
+}
+
+.meta {
+  margin-bottom: $spacing-xs;
+}
+
+.metaText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.joinedAt {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.notifyBanner {
+  margin-top: $spacing-sm;
+  background: $color-waitlist-bg;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+}
+
+.notifyText {
+  font-size: $font-size-sm;
+  color: $color-waitlist-text;
+  font-weight: $font-weight-medium;
+}
+
+.rightSection {
+  margin-left: $spacing-md;
+}
+
+.cancelBtn,
+.confirmBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+}
+
+.cancelBtn {
+  background: $color-bg-hover;
+  border: 1rpx solid $color-border;
+}
+
+.cancelBtnText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.confirmBtn {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+}
+
+.confirmBtnText {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}

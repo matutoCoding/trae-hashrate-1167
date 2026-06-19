@@ -1,0 +1,257 @@
+import { create } from 'zustand';
+import { Course, Booking, WaitlistItem } from '@/types/course';
+import { mockCourses } from '@/data/courses';
+import { useQuotaStore } from './useQuotaStore';
+
+interface CourseState {
+  courses: Course[];
+  myBookings: string[];
+  myWaitlists: string[];
+  bookCourse: (courseId: string, userId: string, userName: string) => Promise<boolean>;
+  cancelBooking: (courseId: string, bookingId: string) => void;
+  joinWaitlist: (courseId: string, userId: string, userName: string) => boolean;
+  cancelWaitlist: (courseId: string, waitlistId: string) => void;
+  checkIn: (courseId: string, bookingId: string) => void;
+  releaseTimeoutBooking: (courseId: string, bookingId: string) => void;
+  getCourseById: (id: string) => Course | undefined;
+}
+
+export const useCourseStore = create<CourseState>((set, get) => ({
+  courses: mockCourses,
+  myBookings: ['b001', 'b002'],
+  myWaitlists: ['w002'],
+
+  getCourseById: (id) => get().courses.find(c => c.id === id),
+
+  bookCourse: async (courseId, userId, userName) => {
+    const state = get();
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) {
+      console.error('[Course] Course not found:', courseId);
+      return false;
+    }
+
+    if (course.bookedCount >= course.capacity) {
+      console.error('[Course] Course is full:', courseId);
+      return false;
+    }
+
+    const quotaStore = useQuotaStore.getState();
+    const deductSuccess = await quotaStore.deductQuota(
+      course.quotaCost,
+      `预约课程：${course.title}`,
+      course.id,
+      course.title,
+      userId,
+      userName
+    );
+
+    if (!deductSuccess) {
+      console.error('[Course] Quota deduction failed');
+      return false;
+    }
+
+    const newBooking: Booking = {
+      id: 'b_' + Date.now(),
+      userId,
+      userName,
+      courseId,
+      bookedAt: new Date().toLocaleString(),
+      checkInAt: null,
+      status: 'booked'
+    };
+
+    console.log('[Course] Booking created:', newBooking.id, 'for course:', course.title);
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          const newBookedCount = c.bookedCount + 1;
+          return {
+            ...c,
+            bookedCount: newBookedCount,
+            bookings: [...c.bookings, newBooking],
+            status: newBookedCount >= c.capacity ? 'full' : 'booked'
+          };
+        }
+        return c;
+      }),
+      myBookings: [...state.myBookings, newBooking.id]
+    });
+
+    return true;
+  },
+
+  cancelBooking: (courseId, bookingId) => {
+    const state = get();
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) return;
+
+    const booking = course.bookings.find(b => b.id === bookingId);
+    if (!booking) return;
+
+    const quotaStore = useQuotaStore.getState();
+    quotaStore.refundQuota(
+      course.quotaCost,
+      `取消预约退款：${course.title}`,
+      course.id,
+      course.title,
+      booking.userId,
+      booking.userName
+    );
+
+    console.log('[Course] Booking cancelled:', bookingId, 'for course:', course.title);
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          return {
+            ...c,
+            bookedCount: Math.max(0, c.bookedCount - 1),
+            bookings: c.bookings.filter(b => b.id !== bookingId),
+            status: c.bookedCount - 1 > 0 ? 'booked' : 'available'
+          };
+        }
+        return c;
+      }),
+      myBookings: state.myBookings.filter(id => id !== bookingId)
+    });
+  },
+
+  joinWaitlist: (courseId, userId, userName) => {
+    const state = get();
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) return false;
+
+    const existingWaitlist = course.waitlist.find(w => w.userId === userId);
+    if (existingWaitlist) {
+      console.error('[Course] User already in waitlist');
+      return false;
+    }
+
+    const newWaitlist: WaitlistItem = {
+      id: 'w_' + Date.now(),
+      userId,
+      userName,
+      courseId,
+      position: course.waitlist.length + 1,
+      joinedAt: new Date().toLocaleString(),
+      status: 'waiting',
+      notifiedAt: null
+    };
+
+    console.log('[Course] Joined waitlist:', newWaitlist.id, 'position:', newWaitlist.position);
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          return {
+            ...c,
+            waitlistCount: c.waitlistCount + 1,
+            waitlist: [...c.waitlist, newWaitlist]
+          };
+        }
+        return c;
+      }),
+      myWaitlists: [...state.myWaitlists, newWaitlist.id]
+    });
+
+    return true;
+  },
+
+  cancelWaitlist: (courseId, waitlistId) => {
+    const state = get();
+    console.log('[Course] Cancelling waitlist:', waitlistId);
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          const newWaitlist = c.waitlist
+            .filter(w => w.id !== waitlistId)
+            .map((w, idx) => ({ ...w, position: idx + 1 }));
+          return {
+            ...c,
+            waitlistCount: Math.max(0, c.waitlistCount - 1),
+            waitlist: newWaitlist
+          };
+        }
+        return c;
+      }),
+      myWaitlists: state.myWaitlists.filter(id => id !== waitlistId)
+    });
+  },
+
+  checkIn: (courseId, bookingId) => {
+    const state = get();
+    console.log('[Course] Check-in:', bookingId);
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          return {
+            ...c,
+            bookings: c.bookings.map(b => {
+              if (b.id === bookingId) {
+                return { ...b, status: 'checked_in' as const, checkInAt: new Date().toLocaleString() };
+              }
+              return b;
+            })
+          };
+        }
+        return c;
+      })
+    });
+  },
+
+  releaseTimeoutBooking: (courseId, bookingId) => {
+    const state = get();
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) return;
+
+    const booking = course.bookings.find(b => b.id === bookingId);
+    if (!booking) return;
+
+    const quotaStore = useQuotaStore.getState();
+    quotaStore.refundQuota(
+      course.quotaCost,
+      `超时自动释放退款：${course.title}`,
+      course.id,
+      course.title,
+      booking.userId,
+      booking.userName
+    );
+
+    console.log('[Course] Timeout release for booking:', bookingId, 'Refunding and notifying waitlist');
+
+    let updatedWaitlist = [...course.waitlist];
+    let firstWaitlist: WaitlistItem | null = null;
+
+    if (updatedWaitlist.length > 0) {
+      firstWaitlist = { ...updatedWaitlist[0], status: 'notified', notifiedAt: new Date().toLocaleString() };
+      updatedWaitlist[0] = firstWaitlist;
+      console.log('[Course] Notified waitlist user:', firstWaitlist.userName, 'position:', firstWaitlist.position);
+    }
+
+    set({
+      courses: state.courses.map(c => {
+        if (c.id === courseId) {
+          return {
+            ...c,
+            bookedCount: Math.max(0, c.bookedCount - 1),
+            bookings: c.bookings.map(b => {
+              if (b.id === bookingId) {
+                return { ...b, status: 'timeout_released' as const };
+              }
+              return b;
+            }).filter(b => b.id !== bookingId),
+            waitlist: updatedWaitlist,
+            waitlistCount: updatedWaitlist.length,
+            status: 'released'
+          };
+        }
+        return c;
+      }),
+      myBookings: state.myBookings.filter(id => id !== bookingId)
+    });
+  }
+}));

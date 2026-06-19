@@ -1,0 +1,126 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.3);
+  margin-bottom: $spacing-md;
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.subtitle {
+  display: block;
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.mainQuota {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: $spacing-xl;
+}
+
+.quotaNumber {
+  font-size: 96rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  line-height: 1;
+  margin-right: $spacing-sm;
+}
+
+.quotaUnit {
+  font-size: $font-size-md;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.progressWrap {
+  margin-bottom: $spacing-md;
+}
+
+.progressBar {
+  width: 100%;
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+  position: relative;
+}
+
+.progressUsed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.progressLocked {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #fbbf24;
+  border-radius: $radius-round;
+  transition: all $transition-base;
+}
+
+.progressLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.labelItem {
+  display: flex;
+  align-items: center;
+}
+
+.dotUsed,
+.dotLocked,
+.dotRemaining {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+  margin-right: $spacing-xs;
+}
+
+.dotUsed {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.dotLocked {
+  background: #fbbf24;
+}
+
+.dotRemaining {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.labelText {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.totalRow {
+  padding-top: $spacing-md;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.totalText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.7);
+}
