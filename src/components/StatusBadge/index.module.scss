@@ -73,6 +73,13 @@
   }
 }
 
+.confirmed {
+  background: rgba(16, 185, 129, 0.1);
+  .badgeText {
+    color: $color-success;
+  }
+}
+
 .pending {
   background: $color-waitlist-bg;
   .badgeText {

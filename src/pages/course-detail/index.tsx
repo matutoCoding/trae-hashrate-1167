@@ -162,13 +162,13 @@ const CourseDetailPage: React.FC = () => {
           </View>
         </View>
 
-        {course.waitlist.length > 0 && (
+        {course.waitlistCount > 0 && (
           <View className={styles.waitlistSection}>
             <View className={styles.waitlistHeader}>
               <Text className={styles.sectionTitle}>候补队列</Text>
-              <Text className={styles.waitlistCount}>共 {course.waitlist.length} 人候补</Text>
+              <Text className={styles.waitlistCount}>共 {course.waitlistCount} 人候补</Text>
             </View>
-            {course.waitlist.map((item) => (
+            {course.waitlist.filter(w => w.status !== 'confirmed').map((item) => (
               <View key={item.id} className={styles.waitlistItem}>
                 <View className={styles.waitlistPosition}>
                   <Text className={styles.waitlistPositionText}>{item.position}</Text>
