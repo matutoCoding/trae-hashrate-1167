@@ -15,12 +15,18 @@
   box-shadow: $shadow-card;
 }
 
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+}
+
 .headerTitle {
   display: block;
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
-  margin-bottom: $spacing-xs;
 }
 
 .headerDesc {
@@ -28,4 +34,204 @@
   font-size: $font-size-sm;
   color: $color-text-secondary;
   line-height: $line-height-normal;
+}
+
+.addBtn {
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+  color: #fff;
+  border-radius: $radius-md;
+  padding: 0 $spacing-lg;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border: none;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addBtn::after {
+  border: none;
+}
+
+.addBtnText {
+  color: #fff;
+  font-size: $font-size-sm;
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: $font-size-base;
+  color: $color-text-placeholder;
+}
+
+.modalMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+}
+
+.modalContent {
+  width: 100%;
+  max-height: 85vh;
+  background: #fff;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1rpx solid #F1F5F9;
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.modalClose {
+  font-size: 56rpx;
+  color: $color-text-placeholder;
+  line-height: 1;
+  padding: 0 $spacing-sm;
+}
+
+.modalBody {
+  padding: $spacing-lg $spacing-xl;
+  max-height: 60vh;
+  flex: 1;
+}
+
+.modalFooter {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-xl;
+  border-top: 1rpx solid #F1F5F9;
+  flex-shrink: 0;
+}
+
+.formItem {
+  margin-bottom: $spacing-lg;
+}
+
+.formLabel {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.formInput {
+  width: 100%;
+  height: 80rpx;
+  background: $color-bg-input;
+  border-radius: $radius-md;
+  padding: 0 $spacing-md;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  box-sizing: border-box;
+}
+
+.formTextarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: $color-bg-input;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+}
+
+.equipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.equipChip {
+  padding: $spacing-xs $spacing-md;
+  background: $color-bg-input;
+  border-radius: $radius-full;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.equipChipActive {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: #2563EB;
+}
+
+.equipChipText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.equipChipActive .equipChipText {
+  color: #2563EB;
+  font-weight: $font-weight-medium;
+}
+
+.cancelBtn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: $color-bg-input;
+  border-radius: $radius-md;
+  border: none;
+  margin: 0;
+}
+
+.cancelBtn::after {
+  border: none;
+}
+
+.cancelBtnText {
+  color: $color-text-secondary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+}
+
+.submitBtn {
+  flex: 1.5;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+  border-radius: $radius-md;
+  border: none;
+  margin: 0;
+}
+
+.submitBtn::after {
+  border: none;
+}
+
+.submitBtnText {
+  color: #fff;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
 }

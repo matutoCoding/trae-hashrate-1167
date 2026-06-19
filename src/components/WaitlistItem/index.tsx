@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Button } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { WaitlistItem as WaitlistItemType } from '@/types/course';
 import StatusBadge from '@/components/StatusBadge';
+import { useCourseStore } from '@/store/useCourseStore';
+import { useUserStore } from '@/store/useUserStore';
 import styles from './index.module.scss';
 
 interface WaitlistItemProps {
@@ -11,6 +13,7 @@ interface WaitlistItemProps {
   courseDate?: string;
   courseTime?: string;
   onCancel?: (id: string) => void;
+  onConfirmed?: () => void;
 }
 
 const WaitlistItem: React.FC<WaitlistItemProps> = ({
@@ -18,8 +21,13 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
   courseTitle,
   courseDate,
   courseTime,
-  onCancel
+  onCancel,
+  onConfirmed
 }) => {
+  const [confirming, setConfirming] = useState(false);
+  const user = useUserStore((s) => s.user);
+  const confirmWaitlist = useCourseStore((s) => s.confirmWaitlist);
+
   const handleCancel = () => {
     if (onCancel) {
       Taro.showModal({
@@ -31,6 +39,44 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
           }
         }
       });
+    }
+  };
+
+  const handleConfirm = async () => {
+    if (confirming) return;
+    setConfirming(true);
+
+    try {
+      const success = await confirmWaitlist(
+        item.courseId,
+        item.id,
+        user.id,
+        user.name
+      );
+
+      if (success) {
+        Taro.showToast({
+          title: '补位成功',
+          icon: 'success',
+          duration: 2000
+        });
+        if (onConfirmed) {
+          setTimeout(() => onConfirmed(), 500);
+        }
+      } else {
+        Taro.showToast({
+          title: '补位失败，请稍后重试',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    } catch (err) {
+      Taro.showToast({
+        title: '系统异常',
+        icon: 'none'
+      });
+    } finally {
+      setConfirming(false);
     }
   };
 
@@ -75,8 +121,8 @@ const WaitlistItem: React.FC<WaitlistItemProps> = ({
           </Button>
         )}
         {item.status === 'notified' && (
-          <Button className={styles.confirmBtn}>
-            <Text className={styles.confirmBtnText}>确认</Text>
+          <Button className={styles.confirmBtn} onClick={handleConfirm} loading={confirming}>
+            <Text className={styles.confirmBtnText}>{confirming ? '处理中' : '确认'}</Text>
           </Button>
         )}
       </View>

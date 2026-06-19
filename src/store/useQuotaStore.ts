@@ -23,14 +23,23 @@ export const useQuotaStore = create<QuotaState>((set, get) => ({
   setPool: (pool) => set({ pool }),
 
   acquireLock: async () => {
-    const state = get();
-    if (state.isLocking) {
-      console.log('[Quota] Lock is busy, waiting...');
-      return false;
+    const maxRetry = 20;
+    let retryCount = 0;
+
+    while (retryCount < maxRetry) {
+      const state = get();
+      if (!state.isLocking) {
+        console.log('[Quota] Acquiring lock on attempt', retryCount + 1, ', version:', state.pool.version);
+        set({ isLocking: true });
+        return true;
+      }
+      retryCount++;
+      console.log('[Quota] Lock busy, retrying...', retryCount, '/', maxRetry);
+      await new Promise(resolve => setTimeout(resolve, 80));
     }
-    console.log('[Quota] Acquiring lock, version:', state.pool.version);
-    set({ isLocking: true });
-    return true;
+
+    console.error('[Quota] Failed to acquire lock after', maxRetry, 'retries');
+    return false;
   },
 
   releaseLock: () => {

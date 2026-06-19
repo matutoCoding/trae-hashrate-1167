@@ -1,17 +1,59 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useDidShow, useDidHide } from '@tarojs/taro';
-// 全局样式
+import { useCourseStore } from './store/useCourseStore';
 import './app.scss';
 
+let autoCheckTimer: ReturnType<typeof setInterval> | null = null;
+
 function App(props) {
-  // 可以使用所有的 React Hooks
-  useEffect(() => {});
+  const hasRunRef = useRef(false);
 
-  // 对应 onShow
-  useDidShow(() => {});
+  useEffect(() => {
+    if (hasRunRef.current) return;
+    hasRunRef.current = true;
 
-  // 对应 onHide
-  useDidHide(() => {});
+    setTimeout(() => {
+      const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
+      if (released > 0) {
+        console.log('[App] Initial check released', released, 'bookings');
+      }
+    }, 1000);
+
+    autoCheckTimer = setInterval(() => {
+      const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
+      if (released > 0) {
+        console.log('[App] Periodic check released', released, 'bookings');
+      }
+    }, 15000);
+
+    return () => {
+      if (autoCheckTimer) {
+        clearInterval(autoCheckTimer);
+        autoCheckTimer = null;
+      }
+    };
+  }, []);
+
+  useDidShow(() => {
+    if (!autoCheckTimer) {
+      autoCheckTimer = setInterval(() => {
+        const released = useCourseStore.getState().checkAndReleaseTimeoutBookings();
+        if (released > 0) {
+          console.log('[App] Periodic check released', released, 'bookings');
+        }
+      }, 15000);
+    }
+    setTimeout(() => {
+      useCourseStore.getState().checkAndReleaseTimeoutBookings();
+    }, 300);
+  });
+
+  useDidHide(() => {
+    if (autoCheckTimer) {
+      clearInterval(autoCheckTimer);
+      autoCheckTimer = null;
+    }
+  });
 
   return props.children;
 }

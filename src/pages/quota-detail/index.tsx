@@ -15,9 +15,10 @@ const QuotaDetailPage: React.FC = () => {
     return transactions.filter((t) => t.type === activeTab);
   }, [transactions, activeTab]);
 
-  const totalConsume = transactions.filter((t) => t.type === 'consume').reduce((sum, t) => sum + Math.abs(t.amount), 0);
+  const totalConsume = pool.usedQuota;
   const totalRefund = transactions.filter((t) => t.type === 'refund').reduce((sum, t) => sum + t.amount, 0);
   const totalRecharge = transactions.filter((t) => t.type === 'recharge').reduce((sum, t) => sum + t.amount, 0);
+  const remainingQuota = pool.remainingQuota;
 
   const tabs = [
     { key: 'all', label: '全部' },
@@ -47,7 +48,7 @@ const QuotaDetailPage: React.FC = () => {
         </View>
         <View className={styles.summaryRow}>
           <Text className={styles.summaryLabel}>剩余额度</Text>
-          <Text className={classnames(styles.summaryValue, styles.summaryHighlight)}>{pool.remainingQuota} 课时</Text>
+          <Text className={classnames(styles.summaryValue, styles.summaryHighlight)}>{remainingQuota} 课时</Text>
         </View>
         <View className={styles.summaryRow}>
           <Text className={styles.summaryLabel}>已使用</Text>
