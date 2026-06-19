@@ -34,9 +34,9 @@ const QuotaPage: React.FC = () => {
           </Text>
         </View>
         <View className={classnames(styles.statCard, styles.success)}>
-          <Text className={styles.statLabel}>已预约锁定</Text>
+          <Text className={styles.statLabel}>数据版本</Text>
           <Text className={styles.statValue}>
-            {pool.lockedQuota}<Text className={styles.statUnit}>课时</Text>
+            v{pool.version}
           </Text>
         </View>
       </View>
@@ -44,7 +44,7 @@ const QuotaPage: React.FC = () => {
       <View className={styles.tipCard}>
         <Text className={styles.tipTitle}>🔒 并发扣减说明</Text>
         <Text className={styles.tipContent}>
-          班级共享额度采用分布式锁机制，多人同时约课时自动加锁，确保余额实时一致，不会超扣、错扣。
+          班级共享额度采用全局互斥锁机制，不同课程、不同学员同时约课时按真实顺序排队处理，确保余额和版本号实时一致，不会超扣、错扣。
         </Text>
       </View>
 
